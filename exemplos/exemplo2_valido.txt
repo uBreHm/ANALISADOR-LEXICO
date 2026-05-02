@@ -1,0 +1,8 @@
+float soma() {
+  float x;
+  float y;
+  x = 10.5;
+  y = x + 3.25;
+  if (y >= 10) print(y);
+  return y;
+}
