@@ -1,45 +1,47 @@
-# Analisador Lexico
+# Analisador Léxico
 
-Implementacao em Java do analisador lexico baseado nos documentos da primeira etapa e no automato da E2.
-
-## Como Compilar
-
-E necessario ter o JDK instalado e o comando `javac` disponivel no PATH.
-
-Execute no diretorio do projeto:
-
-```bash
-javac -d bin src/*.java
-```
+Implementação de um analisador léxico em Python.
 
 ## Como Executar
 
-```bash
-java -cp bin Main exemplos/exemplo1_valido.txt
-```
-
-Outros exemplos:
+Certifique-se de ter Python 3 instalado. Não há dependências externas.
 
 ```bash
-java -cp bin Main exemplos/exemplo2_valido.txt
-java -cp bin Main exemplos/exemplo3_erros.txt
+python run_lexer.py exemplos/exemplo1_valido.txt
 ```
 
-## Saida
+## Exemplos
 
-O analisador imprime cada token com codigo, lexema e linha:
+```bash
+python run_lexer.py exemplos/exemplo1_valido.txt
+python run_lexer.py exemplos/exemplo2_valido.txt
+python run_lexer.py exemplos/exemplo3_erros.txt
+```
+
+## Saída
+
+O analisador imprime cada token com código, lexema e linha:
 
 ```txt
+TOKENS
 Token: 1 - Lexema: int - Linha: 1
 Token: 8 - Lexema: main - Linha: 1
 ```
 
-Erros lexicos sao exibidos ao final:
+Erros léxicos são exibidos ao final:
 
 ```txt
+ERROS LEXICOS
 Erro lexico - Linha 2 - identificador excede 25 caracteres: quantidade_total_de_estoque
 ```
 
-## Observacao Sobre Codigos
+## Estrutura
 
-Os documentos enviados descrevem os simbolos da linguagem e o automato, mas nao mostram uma tabela numerica oficial legivel. Por isso, a tabela usada esta documentada em `tokens.md`.
+- `src/token_type.py` - Tipos de token
+- `src/token.py` - Classe Token
+- `src/lexical_error.py` - Classe LexicalError
+- `src/lexer_result.py` - Resultado da análise
+- `src/lexer.py` - Motor do analisador
+- `src/main.py` - Programa principal
+- `exemplos/` - Arquivos de teste
+
